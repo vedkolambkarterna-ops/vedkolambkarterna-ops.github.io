@@ -1,9 +1,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const script = fs.readFileSync('docs/lab.js','utf8');
+const script = fs.readFileSync('lab.js','utf8');
 for (const kind of ['soc','grc','ai','cloud','osint']) {
-  const page = fs.readFileSync('docs/'+kind+'.html','utf8');
+  const page = fs.readFileSync(''+kind+'.html','utf8');
   const results = JSON.parse(page.match(/const results=(.*?);<\/script>/)[1]);
   const nodes={'#lab':{dataset:{kind},children:[],append(el){this.children.push(el)}},'.plot':{},pre:{},'#download':{}};
   const document={querySelector:key=>nodes[key],createElement:()=>({setAttribute(k,v){this[k]=v}})};
